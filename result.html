@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz Results</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 40px; }
+        .result-container { border: 1px solid #48a7da; padding: 15px; display: inline-block; border-radius: 20px; }
+        .stat { margin: 10px 0; font-size: 1.2rem; }
+        #score { color: green; font-weight: bold; font-size: 1.5rem; }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+   <div class="result-container">
+
+    <h1>Quiz Completed!</h1>
+
+
+    <div class="stats-box">
+        <div class="box correct">
+            <h3 id="correct-count">0</h3>
+            <p>Correct</p>
+        </div>
+
+        <div class="box incorrect">
+            <h3 id="incorrect-count">0</h3>
+            <p>Incorrect</p>
+        </div>
+
+        <div class="box unattempted">
+            <h3 id="unattempted-qs">0</h3>
+            <p>Unattempted</p>
+        </div>
+    </div>
+
+    <hr>
+
+    
+    <canvas id="resultChart" width="250" height="250"></canvas>
+
+</div>
+
+  <script>
+const score = Number(localStorage.getItem('score')) || 0;
+const total = Number(localStorage.getItem('total')) || 0;
+const attempted = Number(localStorage.getItem('attempted')) || 0;
+const unattempted = Number(localStorage.getItem('unattempted')) || 0;
+
+const incorrect = attempted - score;
+document.getElementById('correct-count').innerText = score;
+document.getElementById('incorrect-count').innerText = incorrect;
+document.getElementById('unattempted-qs').innerText = unattempted;
+
+
+
+
+const ctx = document.getElementById('resultChart');
+
+new Chart(ctx, {
+    type: 'pie',
+    data: {
+        labels: ['Correct', 'Incorrect', 'Unattempted'],
+        datasets: [{
+            data: [score, incorrect, unattempted],
+            backgroundColor: [
+                '#28a745',
+                '#dc3545',
+                '#6c757d'
+            ],
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                position: 'bottom'
+            }
+        }
+    }
+});
+
+</script>
+</body>
+</html>
